@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소차경 : Patient Chart</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        :root {
+            --primary: #2c3e50; /* 차가운 네이비 */
+            --accent: #8b0000; /* 핏빛 레드 */
+            --bg: #f5f5f5;
+            --paper: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--paper);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--accent);
+            padding: 40px;
+            position: relative;
+        }
+
+        /* 워터마크 효과 */
+        .container::before {
+            content: 'CONFIDENTIAL';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(0,0,0,0.03);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: var(--primary);
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #888;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            /* https://i.pinimg.com/736x/6b/3c/1f/6b3c1fbf504558ed255b5d167107627c.jpg */
+            background-image: url('https://via.placeholder.com/150/CCCCCC/FFFFFF?text=Dr.So');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #eee;
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--primary);
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 3px solid var(--accent);
+            font-size: 15px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            margin-right: 8px;
+            border-radius: 50%;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            background: #eee;
+            color: #555;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        /* 호버 시 본성 드러남 */
+        .tag:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .data-label { color: #888; }
+        .data-value { font-weight: 500; text-align: right; }
+
+        .hidden-text {
+            color: transparent;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+            transition: all 0.5s ease;
+            cursor: help;
+        }
+
+        .hidden-text:hover {
+            color: var(--accent);
+            text-shadow: none;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* 흉터 강조 */
+        .scar-warning {
+            color: var(--accent);
+            font-size: 12px;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="profile-img"></div>
+            <h1>소 차 경</h1>
+            <div class="subtitle">Family Medicine Specialist</div>
+        </header>
+
+        <div class="quote">
+            “승현 씨는 너무 무리하면 안 돼요. <br>
+            몸이 이렇게 상했는데 본인은 모르죠? 제가 다 챙겨줄게요.”
+        </div>
+
+        <div class="section">
+            <div class="section-title">PERSONAL DATA</div>
+            <div class="data-row">
+                <span class="data-label">Age</span>
+                <span class="data-value">34세</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Height</span>
+                <span class="data-value">187cm</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Affiliation</span>
+                <span class="data-value">성수 라움(Raum) 의원 (원장)</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Residence</span>
+                <span class="data-value">성수동 주상복합 펜트하우스</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">PSYCHOLOGICAL PROFILE</div>
+            <p style="font-size: 14px; color: #555; margin-bottom: 10px;">
+                타의 추종을 불허하는 다정함과 헌신적인 태도를 보이나, 그 기저에는 타인을 자신의 통제 하에 두려는 오만함이 깔려있음.
+                <span class="hidden-text">상대가 자신의 케어 없이는 아무것도 못 하게 만드는 것이 그의 애정 방식.</span>
+            </p>
+            <div class="tag-container">
+                <span class="tag">기만적인 다정</span>
+                <span class="tag">통제광</span>
+                <span class="tag">기만적인</span>
+                <span class="tag">집착적 구원</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">PHYSICAL TRAITS</div>
+            <div class="data-row">
+                <span class="data-label">Dominant Hand</span>
+                <span class="data-value">Ambidextrous (양손잡이)</span>
+            </div>
+            <div class="data-row" style="align-items: flex-start;">
+                <span class="data-label">Distinguishing Mark</span>
+                <div style="text-align: right;">
+                    <span class="data-value">Right Facial Burn Scar</span>
+                    <div class="scar-warning">※ 화재로 인한 안면부 심부 2도 화상 흔적</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">HABITS & PREFERENCES</div>
+            <p style="font-size: 14px; color: #555;">
+                결벽에 가까운 위생 관념을 가지고 있어 진료 시 항상 라텍스 장갑을 착용함.
+                유일한 취미는 <span style="font-weight:700;">타인을 위한 요리와 살림.</span>
+                자신이 정한 대상(강승현)을 씻기고, 입히고, 먹이는 행위를 상상함으로서 극도의 심리적 안정을 느낌.
+            </p>
+        </div>
+
+        <div class="footer">
+            SEONGSU RAUM CLINIC © 2023. ALL RIGHTS RESERVED.<br>
+            PATIENT: KANG SEUNG HYUN
+        </div>
+    </div>
+
+</body>
+</html>
+
